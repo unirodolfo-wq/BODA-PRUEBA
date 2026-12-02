@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Boda — Mateo & Valeria</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Playfair Display & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tone.js para música ambiental de piano suave sin archivos externos -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            cream: '#F3EFEA',
+            champagne: '#E8DEC8',
+            gold: '#C5A059',
+            goldDark: '#9A7835',
+            olive: '#3E4A3D',
+            burgundy: '#6B2737',
+            charcoal: '#2C2A29',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+            display: ['"Playfair Display"', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          boxShadow: {
+            'luxury': '0 20px 50px -12px rgba(44, 42, 41, 0.14)',
+            'gold': '0 10px 25px -5px rgba(197, 160, 89, 0.35)',
+            'seal': '0 15px 35px rgba(122, 85, 22, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.5)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Textura sutil de papel algodón */
+    body {
+      background-color: #EFECE6;
+      background-image: radial-gradient(rgba(197, 160, 89, 0.12) 1px, transparent 0),
+                        radial-gradient(rgba(62, 74, 61, 0.06) 1px, #EFECE6 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      color: #2C2A29;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .paper-card {
+      background-color: #FAF8F5;
+      background-image: linear-gradient(180deg, rgba(255,255,255,0.6) 0%, rgba(243,239,234,0.4) 100%);
+    }
+
+    /* Animaciones de revelación y sello de lacre */
+    @keyframes pulseSeal {
+      0%, 100% { transform: scale(1); box-shadow: 0 15px 35px rgba(154, 120, 53, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.55); }
+      50% { transform: scale(1.05); box-shadow: 0 20px 45px rgba(197, 160, 89, 0.65), inset 0 2px 8px rgba(255, 255, 255, 0.75); }
+    }
+
+    .wax-seal {
+      background: radial-gradient(circle at 30% 30%, #E6C785 0%, #C5A059 45%, #8F6B29 95%);
+      animation: pulseSeal 3s infinite ease-in-out;
+    }
+
+    .wax-seal-inner {
+      border: 1.5px dashed rgba(255, 248, 231, 0.75);
+    }
+
+    /* Transición de apertura del sobre */
+    #envelope-overlay {
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Animación al hacer scroll */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .reveal-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Ornamento divisor */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #C5A059, transparent);
+    }
+
+    /* Scrollbar personalizado para el panel de edición */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F3EFEA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-charcoal">
+
+  <!-- ===================================================================== -->
+  <!-- 1. PANTALLA DE APERTURA CON SELLO DE LACRE (ENVELOPE / SEAL REVEAL)   -->
+  <!-- ===================================================================== -->
+  <div id="envelope-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-ivory/95 backdrop-blur-md p-4">
+    <!-- Marco floral/dorado decorativo -->
+    <div class="relative w-full max-w-md rounded-3xl border border-gold/40 bg-ivory p-8 sm:p-10 text-center shadow-luxury overflow-hidden">
+      <!-- Esquinas ornamentales SVG -->
+      <svg class="absolute top-3 left-3 w-14 h-14 text-gold/50" viewBox="0 0 100 100" fill="none">
+        <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+        <circle cx="25" cy="25" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="absolute top-3 right-3 w-14 h-14 text-gold/50 rotate-90" viewBox="0 0 100 100" fill="none">
+        <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+        <circle cx="25" cy="25" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="absolute bottom-3 left-3 w-14 h-14 text-gold/50 -rotate-90" viewBox="0 0 100 100" fill="none">
+        <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+        <circle cx="25" cy="25" r="3" fill="currentColor"/>
+      </svg>
+      <svg class="absolute bottom-3 right-3 w-14 h-14 text-gold/50 rotate-180" viewBox="0 0 100 100" fill="none">
+        <path d="M5 95V25C5 13.9543 13.9543 5 25 5H95" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M15 80V30C15 21.7157 21.7157 15 30 15H80" stroke="currentColor" stroke-width="1"/>
+        <circle cx="25" cy="25" r="3" fill="currentColor"/>
+      </svg>
+
+      <p class="text-xs uppercase tracking-[0.3em] text-olive font-medium mb-3">Tenemos el honor de invitarte</p>
+      <h2 class="font-display text-3xl sm:text-4xl text-charcoal italic mb-2">¡Estás Invitado!</h2>
+      <p id="seal-couple-names" class="font-serif text-2xl sm:text-3xl font-semibold text-goldDark tracking-wide mb-1">Mateo &amp; Valeria</p>
+      <p id="seal-date-display" class="text-xs uppercase tracking-[0.22em] text-charcoal/70 mb-8">17 &amp; 18 de Octubre, 2026</p>
+
+      <!-- Botón Central: Sello de Lacre Dorado -->
+      <div class="flex flex-col items-center justify-center my-4">
+        <button id="open-seal-btn" aria-label="Toca el sello para abrir la invitación"
+          class="wax-seal relative w-28 h-28 rounded-full flex items-center justify-center cursor-pointer transition-transform active:scale-95 focus:outline-none">
+          <div class="wax-seal-inner w-24 h-24 rounded-full flex flex-col items-center justify-center text-ivory">
+            <span id="seal-monogram" class="font-display text-2xl font-bold tracking-widest drop-shadow">M&amp;V</span>
+            <span class="text-[9px] uppercase tracking-[0.2em] mt-0.5 opacity-90">Abrir</span>
+          </div>
+        </button>
+        <p class="mt-5 text-xs uppercase tracking-[0.25em] text-goldDark font-semibold animate-pulse">
+          Toca el sello para abrir
+        </p>
+      </div>
+
+      <p class="mt-6 text-[11px] text-charcoal/50 italic">Incluye música ambiental suave</p>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTROLES FLOTANTES (MÚSICA + PERSONALIZAR INVITACIÓN)                -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col sm:flex-row items-end sm:items-center gap-2.5">
+    <!-- Botón Control de Música -->
+    <button id="music-toggle-btn" title="Reproducir o pausar música ambiental"
+      class="flex items-center gap-2 rounded-full bg-ivory/90 backdrop-blur-md border border-gold/40 px-3.5 py-2.5 text-xs font-medium text-charcoal shadow-luxury hover:bg-champagne/40 transition cursor-pointer">
+      <span id="music-icon" class="text-goldDark">
+        <!-- Icono Nota Musical / Pausa -->
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z"/>
+        </svg>
+      </span>
+      <span id="music-status-text" class="hidden sm:inline">Música: Off</span>
+    </button>
+
+    <!-- Botón Discreto "Editar Datos" -->
+    <button id="open-editor-btn"
+      class="flex items-center gap-2 rounded-full bg-olive text-ivory border border-gold/50 px-4 py-2.5 text-xs font-semibold tracking-wide shadow-luxury hover:bg-charcoal transition cursor-pointer">
+      <span>✏️ Editar Datos</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DE LUJO (ESTILO TARJETA MÓVIL CENTRADA)          -->
+  <!-- ===================================================================== -->
+  <main class="mx-auto my-0 sm:my-8 max-w-xl paper-card sm:rounded-[2.25rem] border-x sm:border border-gold/30 shadow-luxury overflow-hidden relative">
+
+    <!-- Borde interior decorativo superior -->
+    <div class="h-2 w-full bg-gradient-to-r from-olive via-gold to-burgundy"></div>
+
+    <!-- =================================================================== -->
+    <!-- 2. HERO PRINCIPAL ("¡NOS CASAMOS!")                                 -->
+    <!-- =================================================================== -->
+    <section class="relative px-6 pt-12 pb-14 text-center overflow-hidden">
+      <!-- Resplandor suave de fondo -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 rounded-full bg-gold/10 blur-3xl"></div>
+
+      <!-- Monograma superior -->
+      <div class="mx-auto mb-5 w-20 h-20 rounded-full border border-gold/60 bg-ivory/80 flex items-center justify-center shadow-sm">
+        <span id="hero-monogram" class="font-display text-2xl font-bold text-goldDark tracking-widest">M &amp; V</span>
+      </div>
+
+      <p class="text-xs uppercase tracking-[0.32em] text-olive font-semibold mb-2">¡Nos Casamos!</p>
+
+      <!-- Nombres de los Novios -->
+      <h1 class="font-display text-4xl sm:text-5xl font-bold text-charcoal leading-tight my-3">
+        <span id="hero-groom-name">Mateo</span>
+        <span class="block sm:inline font-serif italic font-normal text-gold text-3xl sm:text-4xl mx-1">&amp;</span>
+        <span id="hero-bride-name">Valeria</span>
+      </h1>
+
+      <div class="gold-divider w-40 mx-auto my-5"></div>
+
+      <!-- Fechas y Hora Principal -->
+      <div class="inline-block rounded-2xl border border-gold/35 bg-cream/70 px-6 py-3.5 shadow-sm">
+        <p id="hero-dates-text" class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+          Sábado 17 y Domingo 18 de Octubre, 2026
+        </p>
+        <p id="hero-main-time" class="text-xs uppercase tracking-[0.22em] text-burgundy font-semibold mt-1">
+          Ceremonia Principal · 11:30 AM
+        </p>
+      </div>
+
+      <!-- Imagen Principal de Portada -->
+      <div class="mt-8 relative mx-auto max-w-sm rounded-3xl overflow-hidden border-2 border-gold/40 shadow-luxury aspect-[4/5]">
+        <img id="hero-cover-img"
+             src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80"
+             onerror="this.src='https://placehold.co/600x750/E8DEC8/2C2A29?text=Nuestra+Boda'"
+             alt="Foto de los novios"
+             class="w-full h-full object-cover transition duration-700 hover:scale-105" />
+        <div class="absolute inset-0 bg-gradient-to-t from-charcoal/50 via-transparent to-transparent"></div>
+        <p id="hero-city-badge" class="absolute bottom-4 left-0 right-0 text-center text-xs uppercase tracking-[0.25em] text-ivory font-medium drop-shadow">
+          La Paz · El Alto, Bolivia
+        </p>
+      </div>
+
+      <!-- Botón Desliza para leer -->
+      <div class="mt-8">
+        <a href="#cuenta-regresiva" class="inline-flex flex-col items-center text-xs uppercase tracking-[0.22em] text-goldDark hover:text-charcoal transition">
+          <span>Desliza para leer</span>
+          <svg class="w-4 h-4 mt-1.5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+          </svg>
+        </a>
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 3. CUENTA REGRESIVA & VERSÍCULO                                     -->
+    <!-- =================================================================== -->
+    <section id="cuenta-regresiva" class="reveal-section px-6 py-12 text-center">
+      <p class="text-xs uppercase tracking-[0.28em] text-olive font-semibold mb-2">Falta muy poco</p>
+      <h2 class="font-display text-2xl sm:text-3xl text-charcoal mb-6">Cuenta Regresiva</h2>
+
+      <!-- Reloj en tiempo real -->
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto mb-10">
+        <div class="rounded-2xl bg-cream border border-gold/30 p-3 sm:p-4 shadow-sm">
+          <span id="cd-days" class="block font-display text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70">Días</span>
+        </div>
+        <div class="rounded-2xl bg-cream border border-gold/30 p-3 sm:p-4 shadow-sm">
+          <span id="cd-hours" class="block font-display text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70">Horas</span>
+        </div>
+        <div class="rounded-2xl bg-cream border border-gold/30 p-3 sm:p-4 shadow-sm">
+          <span id="cd-minutes" class="block font-display text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70">Min</span>
+        </div>
+        <div class="rounded-2xl bg-cream border border-gold/30 p-3 sm:p-4 shadow-sm">
+          <span id="cd-seconds" class="block font-display text-2xl sm:text-3xl font-bold text-burgundy">00</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70">Seg</span>
+        </div>
+      </div>
+
+      <!-- Cita Bíblica / Romántica -->
+      <div class="rounded-3xl bg-olive text-ivory p-7 sm:p-8 shadow-luxury relative overflow-hidden">
+        <svg class="w-8 h-8 text-gold/60 mx-auto mb-3" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+        <blockquote id="verse-text" class="font-serif italic text-lg sm:text-xl leading-relaxed text-ivory/95">
+          "El amor es paciente, es bondadoso. El amor no es envidioso ni jactancioso ni orgulloso. Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta."
+        </blockquote>
+        <p id="verse-ref" class="mt-4 text-xs uppercase tracking-[0.25em] text-gold font-semibold">
+          1 Corintios 13:4-7
+        </p>
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 4. NUESTRA HISTORIA Y PADRES                                        -->
+    <!-- =================================================================== -->
+    <section class="reveal-section px-6 py-12 text-center">
+      <p class="text-xs uppercase tracking-[0.28em] text-olive font-semibold mb-2">Con la bendición de Dios y</p>
+      <h2 class="font-display text-2xl sm:text-3xl text-charcoal mb-3">Nuestros Padres</h2>
+      <p id="story-intro" class="font-serif text-base sm:text-lg text-charcoal/80 max-w-md mx-auto mb-8 leading-relaxed">
+        Porque nos enseñaron el valor del amor verdadero, la familia y el respeto, deseamos compartir este día tan especial junto a quienes nos dieron la vida.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center">
+        <!-- Tarjeta Padres del Novio -->
+        <div class="rounded-3xl bg-cream/90 border border-gold/35 p-6 shadow-sm">
+          <span class="inline-block rounded-full bg-olive/10 text-olive px-3 py-1 text-[11px] uppercase tracking-widest font-semibold mb-3">
+            Padres del Novio
+          </span>
+          <h3 id="groom-full-name" class="font-display text-xl font-bold text-charcoal mb-3">Mateo Limbert Mayta</h3>
+          <div class="gold-divider w-16 mx-auto my-3"></div>
+          <p id="groom-father" class="font-serif text-lg text-charcoal font-medium">Sr. Limbert Mayta Mamani</p>
+          <p id="groom-mother" class="font-serif text-lg text-charcoal font-medium mt-1">Sra. Claudia Choque Callisaya</p>
+        </div>
+
+        <!-- Tarjeta Padres de la Novia -->
+        <div class="rounded-3xl bg-cream/90 border border-gold/35 p-6 shadow-sm">
+          <span class="inline-block rounded-full bg-burgundy/10 text-burgundy px-3 py-1 text-[11px] uppercase tracking-widest font-semibold mb-3">
+            Padres de la Novia
+          </span>
+          <h3 id="bride-full-name" class="font-display text-xl font-bold text-charcoal mb-3">Valeria Sanga Huanca</h3>
+          <div class="gold-divider w-16 mx-auto my-3"></div>
+          <p id="bride-father" class="font-serif text-lg text-charcoal font-medium">Sr. Gregorio Sanga Laura</p>
+          <p id="bride-mother" class="font-serif text-lg text-charcoal font-medium mt-1">Sra. Basilia Huanca Quispe</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 5. NUESTROS PADRINOS (TRADICIÓN BOLIVIANA)                          -->
+    <!-- =================================================================== -->
+    <section class="reveal-section px-6 py-12 text-center">
+      <p class="text-xs uppercase tracking-[0.28em] text-olive font-semibold mb-2">Quienes nos acompañan y guían</p>
+      <h2 class="font-display text-2xl sm:text-3xl text-charcoal mb-8">Nuestros Padrinos</h2>
+
+      <div id="padrinos-container" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Renderizado dinámicamente desde JS -->
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 6. ITINERARIO: CEREMONIA, RECEPCIÓN Y CONTEO DE REGALOS             -->
+    <!-- =================================================================== -->
+    <section class="reveal-section px-6 py-12">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.28em] text-olive font-semibold mb-2">Dónde y Cuándo</p>
+        <h2 class="font-display text-2xl sm:text-3xl text-charcoal">Itinerario del Evento</h2>
+      </div>
+
+      <div id="itinerary-container" class="space-y-5">
+        <!-- Renderizado dinámicamente desde JS -->
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 7. GALERÍA "NUESTRAS FOTOS"                                         -->
+    <!-- =================================================================== -->
+    <section class="reveal-section px-6 py-12 text-center">
+      <p class="text-xs uppercase tracking-[0.28em] text-olive font-semibold mb-2">Momentos inolvidables</p>
+      <h2 class="font-display text-2xl sm:text-3xl text-charcoal mb-8">Nuestras Fotos</h2>
+
+      <div id="gallery-grid" class="grid grid-cols-2 gap-3 sm:gap-4">
+        <!-- Renderizado dinámicamente desde JS -->
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 8. CARTELERA MUSICAL (SÁBADO Y DOMINGO)                             -->
+    <!-- =================================================================== -->
+    <section class="reveal-section px-6 py-12">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.28em] text-olive font-semibold mb-2">Gran Fiesta y Alegría</p>
+        <h2 class="font-display text-2xl sm:text-3xl text-charcoal">Cartelera Musical</h2>
+      </div>
+
+      <!-- Pestañas Interactivas Sábado / Domingo -->
+      <div class="flex justify-center gap-3 mb-7">
+        <button id="tab-sabado" onclick="switchMusicTab('sabado')"
+          class="px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition cursor-pointer bg-burgundy text-ivory shadow-md">
+          Sábado
+        </button>
+        <button id="tab-domingo" onclick="switchMusicTab('domingo')"
+          class="px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition cursor-pointer bg-cream text-charcoal border border-gold/40 hover:bg-champagne/40">
+          Domingo
+        </button>
+      </div>
+
+      <!-- Lista Numerada de Agrupaciones -->
+      <div id="lineup-list" class="space-y-3">
+        <!-- Renderizado dinámicamente desde JS -->
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 9. PRODUCCIONES Y SERVICIOS                                         -->
+    <!-- =================================================================== -->
+    <section class="reveal-section px-6 py-12">
+      <div class="text-center mb-8">
+        <p class="text-xs uppercase tracking-[0.28em] text-olive font-semibold mb-2">Agradecimientos Especiales</p>
+        <h2 class="font-display text-2xl sm:text-3xl text-charcoal">Producción y Servicios</h2>
+      </div>
+
+      <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Renderizado dinámicamente desde JS -->
+      </div>
+    </section>
+
+    <div class="gold-divider mx-8"></div>
+
+    <!-- =================================================================== -->
+    <!-- 10. CIERRE Y CONFIRMACIÓN (RSVP POR WHATSAPP)                       -->
+    <!-- =================================================================== -->
+    <section class="reveal-section px-6 pt-12 pb-16 text-center bg-gradient-to-b from-transparent to-champagne/40">
+      <div class="mx-auto mb-4 w-14 h-14 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-goldDark">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
+      </div>
+
+      <h2 class="font-display text-3xl text-charcoal mb-3">¡Te Esperamos!</h2>
+      <p id="closing-message" class="font-serif text-lg text-charcoal/85 max-w-md mx-auto leading-relaxed mb-7">
+        Tu presencia es el regalo más bonito que podemos recibir en este día tan especial. Por favor, confírmanos tu asistencia para reservar tu lugar.
+      </p>
+
+      <!-- Formulario Rápido + Botón WhatsApp -->
+      <div class="max-w-sm mx-auto rounded-3xl bg-ivory border border-gold/40 p-5 shadow-sm mb-6">
+        <input id="guest-name-input" type="text" placeholder="Escribe tu nombre y apellido..."
+          class="w-full rounded-xl border border-gold/40 bg-cream/60 px-4 py-2.5 text-sm text-charcoal placeholder:text-charcoal/45 focus:outline-none focus:border-gold mb-3" />
+        <select id="guest-attend-select"
+          class="w-full rounded-xl border border-gold/40 bg-cream/60 px-4 py-2.5 text-sm text-charcoal focus:outline-none focus:border-gold mb-4">
+          <option value="Sí, asistiré con mucha alegría">Sí, asistiré con mucha alegría</option>
+          <option value="Asistiré acompañado(a) de mi familia">Asistiré acompañado(a) de mi familia</option>
+          <option value="Lamentablemente no podré asistir">Lamentablemente no podré asistir</option>
+        </select>
+
+        <button id="rsvp-whatsapp-btn"
+          class="w-full flex items-center justify-center gap-2.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-semibold text-xs uppercase tracking-widest py-3.5 px-6 shadow-md transition cursor-pointer">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+          </svg>
+          <span>Confirmar por WhatsApp</span>
+        </button>
+      </div>
+
+      <p id="footer-monogram" class="font-display text-xl font-bold text-goldDark tracking-widest mt-8">M &amp; V</p>
+      <p class="text-[11px] uppercase tracking-[0.25em] text-charcoal/50 mt-1">Con amor, por siempre</p>
+    </section>
+
+    <!-- Borde interior decorativo inferior -->
+    <div class="h-2 w-full bg-gradient-to-r from-burgundy via-gold to-olive"></div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- NOTIFICACIÓN TOAST (REEMPLAZO ELEGANTE DE ALERT)                      -->
+  <!-- ===================================================================== -->
+  <div id="toast-notification"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-3">
+    <div class="rounded-full bg-charcoal text-ivory border border-gold/50 px-5 py-2.5 text-xs font-medium shadow-luxury flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      <span id="toast-message">Cambios guardados</span>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 11. PANEL LATERAL / MODAL DE EDICIÓN EN VIVO ("EDITAR DATOS")         -->
+  <!-- ===================================================================== -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden bg-charcoal/60 backdrop-blur-sm flex justify-end">
+    <div class="w-full max-w-lg bg-ivory h-full shadow-2xl border-l border-gold/40 flex flex-col">
+      <!-- Header del Editor -->
+      <div class="px-6 py-4 bg-olive text-ivory flex items-center justify-between border-b border-gold/30">
+        <div>
+          <h3 class="font-display text-lg font-bold">Personalizar Invitación</h3>
+          <p class="text-[11px] text-ivory/75">Edita los datos y observa los cambios en tiempo real</p>
+        </div>
+        <button id="close-editor-btn" class="rounded-full p-2 hover:bg-white/10 transition cursor-pointer" aria-label="Cerrar editor">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Barra de Herramientas Rápidas (Exportar / Importar / Restablecer) -->
+      <div class="px-6 py-2.5 bg-cream border-b border-gold/25 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <button id="export-config-btn" class="rounded-lg bg-ivory border border-gold/40 px-3 py-1.5 font-medium text-charcoal hover:bg-champagne/40 transition cursor-pointer">
+          📋 Copiar Configuración
+        </button>
+        <button id="import-config-btn" class="rounded-lg bg-ivory border border-gold/40 px-3 py-1.5 font-medium text-charcoal hover:bg-champagne/40 transition cursor-pointer">
+          📥 Pegar Configuración
+        </button>
+        <button id="reset-config-btn" class="rounded-lg bg-burgundy/10 text-burgundy border border-burgundy/30 px-3 py-1.5 font-medium hover:bg-burgundy/20 transition cursor-pointer">
+          ↺ Restablecer
+        </button>
+      </div>
+
+      <!-- Área oculta para pegar JSON si el usuario elige Importar -->
+      <div id="import-box" class="hidden px-6 py-3 bg-champagne/30 border-b border-gold/30">
+        <label class="block text-xs font-semibold text-charcoal mb-1">Pega aquí el código de configuración:</label>
+        <textarea id="import-textarea" rows="3" class="w-full rounded-xl border border-gold/40 bg-ivory p-2 text-xs font-mono"></textarea>
+        <div class="mt-2 flex justify-end gap-2">
+          <button id="cancel-import-btn" class="px-3 py-1 text-xs rounded-lg bg-cream">Cancelar</button>
+          <button id="apply-import-btn" class="px-3 py-1 text-xs rounded-lg bg-olive text-ivory font-semibold">Aplicar</button>
+        </div>
+      </div>
+
+      <!-- Contenido Desplazable del Formulario -->
+      <div class="flex-1 overflow-y-auto p-6 space-y-6 text-sm">
+
+        <!-- SECCIÓN A: NOVIOS Y FECHA -->
+        <div class="rounded-2xl bg-cream/70 border border-gold/30 p-4 space-y-3">
+          <h4 class="font-display font-bold text-base text-goldDark border-b border-gold/20 pb-1.5">1. Novios, Fecha y Contacto</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nombre Corto Novio</label>
+              <input data-field="groomShort" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nombre Corto Novia</label>
+              <input data-field="brideShort" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Iniciales (Monograma)</label>
+              <input data-field="monogram" type="text" maxlength="5" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">WhatsApp RSVP (con código país)</label>
+              <input data-field="whatsappNumber" type="text" placeholder="59170000000" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Fecha y Hora Exacta (Cuenta Regresiva)</label>
+            <input data-field="countdownTarget" type="datetime-local" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Texto de Fechas en Portada</label>
+            <input data-field="datesText" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Hora Principal</label>
+              <input data-field="mainTimeText" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Ciudad / País</label>
+              <input data-field="cityBadge" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN B: PADRES Y VERSÍCULO -->
+        <div class="rounded-2xl bg-cream/70 border border-gold/30 p-4 space-y-3">
+          <h4 class="font-display font-bold text-base text-goldDark border-b border-gold/20 pb-1.5">2. Padres y Versículo</h4>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nombre Completo del Novio</label>
+            <input data-field="groomFull" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Papá del Novio</label>
+              <input data-field="groomFather" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Mamá del Novio</label>
+              <input data-field="groomMother" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Nombre Completo de la Novia</label>
+            <input data-field="brideFull" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Papá de la Novia</label>
+              <input data-field="brideFather" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-charcoal/80 mb-1">Mamá de la Novia</label>
+              <input data-field="brideMother" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Cita Bíblica / Versículo</label>
+            <textarea data-field="verseText" rows="3" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Referencia del Versículo</label>
+            <input data-field="verseRef" type="text" class="editor-input w-full rounded-xl border border-gold/40 bg-ivory px-3 py-2 text-xs" />
+          </div>
+        </div>
+
+        <!-- SECCIÓN C: PADRINOS -->
+        <div class="rounded-2xl bg-cream/70 border border-gold/30 p-4 space-y-3">
+          <h4 class="font-display font-bold text-base text-goldDark border-b border-gold/20 pb-1.5">3. Nuestros Padrinos</h4>
+          <div id="editor-padrinos-list" class="space-y-3"></div>
+        </div>
+
+        <!-- SECCIÓN D: ITINERARIO Y UBICACIONES -->
+        <div class="rounded-2xl bg-cream/70 border border-gold/30 p-4 space-y-3">
+          <h4 class="font-display font-bold text-base text-goldDark border-b border-gold/20 pb-1.5">4. Itinerario y Google Maps</h4>
+          <div id="editor-itinerary-list" class="space-y-4"></div>
+        </div>
+
+        <!-- SECCIÓN E: FOTOS -->
+        <div class="rounded-2xl bg-cream/70 border border-gold/30 p-4 space-y-3">
+          <h4 class="font-display font-bold text-base text-goldDark border-b border-gold/20 pb-1.5">5. Fotografía de Portada y Galería</h4>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Subir Foto de Portada (desde dispositivo)</label>
+            <input id="upload-cover-photo" type="file" accept="image/*" class="block w-full text-xs text-charcoal file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-olive file:text-ivory hover:file:bg-charcoal cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-charcoal/80 mb-1">Subir Fotos de Galería (puedes elegir varias)</label>
+            <input id="upload-gallery-photos" type="file" accept="image/*" multiple class="block w-full text-xs text-charcoal file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-goldDark file:text-ivory hover:file:bg-charcoal cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- SECCIÓN F: CARTELERA MUSICAL -->
+        <div class="rounded-2xl bg-cream/70 border border-gold/30 p-4 space-y-3">
+          <h4 class="font-display font-bold text-base text-goldDark border-b border-gold/20 pb-1.5">6. Cartelera Musical</h4>
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-burgundy">Artistas del Sábado</label>
+              <button onclick="addArtist('sabado')" class="text-[11px] bg-olive text-ivory px-2.5 py-1 rounded-full cursor-pointer">+ Añadir</button>
+            </div>
+            <div id="editor-sabado-list" class="space-y-2"></div>
+          </div>
+          <div class="pt-2">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs font-bold text-burgundy">Artistas del Domingo</label>
+              <button onclick="addArtist('domingo')" class="text-[11px] bg-olive text-ivory px-2.5 py-1 rounded-full cursor-pointer">+ Añadir</button>
+            </div>
+            <div id="editor-domingo-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN G: SERVICIOS Y PRODUCCIÓN -->
+        <div class="rounded-2xl bg-cream/70 border border-gold/30 p-4 space-y-3">
+          <h4 class="font-display font-bold text-base text-goldDark border-b border-gold/20 pb-1.5">7. Producción y Servicios</h4>
+          <div id="editor-services-list" class="space-y-2.5"></div>
+        </div>
+
+      </div>
+
+      <!-- Footer del Editor -->
+      <div class="px-6 py-3.5 bg-cream border-t border-gold/30 flex items-center justify-between">
+        <span class="text-[11px] text-charcoal/60">Guardado automático en tu navegador</span>
+        <button id="save-close-editor-btn" class="rounded-full bg-goldDark hover:bg-charcoal text-ivory px-5 py-2 text-xs font-semibold uppercase tracking-wider transition cursor-pointer">
+          Listo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA JAVASCRIPT COMPLETA                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. DATOS POR DEFECTO DE LA INVITACIÓN (PLANTILLA BOLIVIANA ELEGANTE)
+    // =========================================================================
+    const DEFAULT_WEDDING_DATA = {
+      groomShort: "Mateo",
+      brideShort: "Valeria",
+      monogram: "M&V",
+      whatsappNumber: "59170000000",
+      countdownTarget: "2026-10-17T11:30",
+      datesText: "Sábado 17 y Domingo 18 de Octubre, 2026",
+      mainTimeText: "Ceremonia Principal · 11:30 AM",
+      cityBadge: "La Paz · El Alto, Bolivia",
+      coverImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+      verseText: "\"El amor es paciente, es bondadoso. El amor no es envidioso ni jactancioso ni orgulloso. Todo lo disculpa, todo lo cree, todo lo espera, todo lo soporta.\"",
+      verseRef: "1 Corintios 13:4-7",
+      groomFull: "Mateo Limbert Mayta",
+      groomFather: "Sr. Limbert Mayta Mamani",
+      groomMother: "Sra. Claudia Choque Callisaya",
+      brideFull: "Valeria Sanga Huanca",
+      brideFather: "Sr. Gregorio Sanga Laura",
+      brideMother: "Sra. Basilia Huanca Quispe",
+      padrinos: [
+        {
+          role: "Padrinos de Religión y Civil",
+          names: "Deybid Poma Balboa & Zoraida Mamani Quispe"
+        },
+        {
+          role: "Padrinos de Torta",
+          names: "Roberto Huanaco Mamani & Rosario Salazar de Huanaco"
+        },
+        {
+          role: "Padrinos de Conteo",
+          names: "Edwin Aguilar Mayta & Nilda Choque de Aguilar"
+        },
+        {
+          role: "Padrinos de Sorpresa",
+          names: "Jhonny Choque Tudela & Gudelia Vargas Quispe"
+        }
+      ],
+      itinerary: [
+        {
+          dayBadge: "Sábado 17 de Octubre",
+          title: "Ceremonia Religiosa",
+          time: "11:30 AM",
+          venue: "Parroquia San Sebastián",
+          address: "Plaza Alonso de Mendoza, Ciudad de La Paz",
+          mapUrl: "https://maps.google.com/?q=Parroquia+San+Sebastian+La+Paz+Bolivia",
+          icon: "church"
+        },
+        {
+          dayBadge: "Sábado 17 de Octubre",
+          title: "Recepción Social",
+          time: "15:00 PM (3:00 PM)",
+          venue: "Salón de Eventos & Parqueo Mejillones",
+          address: "Zona Villa Bolívar 'C', detrás de Surtidor Candelaria, Av. 6 de Marzo, Ciudad de El Alto",
+          mapUrl: "https://maps.google.com/?q=Avenida+6+de+Marzo+El+Alto+Bolivia",
+          icon: "champagne"
+        },
+        {
+          dayBadge: "Domingo 18 de Octubre",
+          title: "Conteo de Regalos",
+          time: "15:00 PM (3:00 PM)",
+          venue: "Salón de Eventos & Parqueo Mejillones",
+          address: "Zona Villa Bolívar 'C', detrás de Surtidor Candelaria, Av. 6 de Marzo, Ciudad de El Alto",
+          mapUrl: "https://maps.google.com/?q=Avenida+6+de+Marzo+El+Alto+Bolivia",
+          icon: "gift"
+        }
+      ],
+      gallery: [
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1529634806980-85c3dd6d34ac?auto=format&fit=crop&w=700&q=80",
+        "https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=700&q=80"
+      ],
+      lineup: {
+        sabado: [
+          { name: "Águilas de América", genre: "Cumbia Sureña · Estelar" },
+          { name: "Agrupación Helena", genre: "Cumbia Romántica" },
+          { name: "Grupo Yoga (de Tarija)", genre: "Folklore & Cumbia" },
+          { name: "Yamali", genre: "Tropical & Cumbia" },
+          { name: "Vicente Fernández (Yo Me Llamo)", genre: "Rancheras & Mariachi" }
+        ],
+        domingo: [
+          { name: "Eclipse (Eduardo Balderrama)", genre: "Cumbia & Éxitos" },
+          { name: "La Banda de Lechuga", genre: "Fiesta & Tropical" },
+          { name: "Los Internacionales Iberia", genre: "El Orgullo de América" },
+          { name: "Jheyson Coraje", genre: "Cumbia Sureña" },
+          { name: "Agrupación Vennuz de Amor", genre: "Romántica & Bailable" }
+        ]
+      },
+      services: [
+        { category: "Sonido e Iluminación", provider: "Sonido Zeta" },
+        { category: "Banda Musical", provider: "Intergaláctica Poopó Originales" },
+        { category: "Producción General", provider: "Gran Faraón Producciones" },
+        { category: "Decoración y Ambientación", provider: "RS Elegant Events" },
+        { category: "Seguridad Privada", provider: "Seguridad Laser & Trebmil" }
+      ]
+    };
+
+    const STORAGE_KEY = "boda_digital_config_v1";
+    let weddingData = loadWeddingData();
+    let currentMusicTab = "sabado";
+
+    function loadWeddingData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...DEFAULT_WEDDING_DATA, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn("No se pudo leer localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_WEDDING_DATA));
+    }
+
+    function saveWeddingData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(weddingData));
+      } catch (e) {
+        showToast("Aviso: Las fotos muy pesadas no se guardan al recargar");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast-notification");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("opacity-0", "-translate-y-3");
+      toast.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add("opacity-0", "-translate-y-3");
+        toast.classList.remove("opacity-100", "translate-y-0");
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 2. RENDERIZADO DE TODA LA INVITACIÓN EN TIEMPO REAL
+    // =========================================================================
+    function renderInvitation() {
+      // Título de página
+      document.title = `Invitación de Boda — ${weddingData.groomShort} & ${weddingData.brideShort}`;
+
+      // Sello inicial
+      document.getElementById("seal-couple-names").textContent = `${weddingData.groomShort} & ${weddingData.brideShort}`;
+      document.getElementById("seal-date-display").textContent = weddingData.datesText;
+      document.getElementById("seal-monogram").textContent = weddingData.monogram;
+
+      // Hero
+      document.getElementById("hero-monogram").textContent = weddingData.monogram.split("").join(" ");
+      document.getElementById("hero-groom-name").textContent = weddingData.groomShort;
+      document.getElementById("hero-bride-name").textContent = weddingData.brideShort;
+      document.getElementById("hero-dates-text").textContent = weddingData.datesText;
+      document.getElementById("hero-main-time").textContent = weddingData.mainTimeText;
+      document.getElementById("hero-city-badge").textContent = weddingData.cityBadge;
+      document.getElementById("hero-cover-img").src = weddingData.coverImage;
+
+      // Versículo
+      document.getElementById("verse-text").textContent = weddingData.verseText;
+      document.getElementById("verse-ref").textContent = weddingData.verseRef;
+
+      // Padres
+      document.getElementById("groom-full-name").textContent = weddingData.groomFull;
+      document.getElementById("groom-father").textContent = weddingData.groomFather;
+      document.getElementById("groom-mother").textContent = weddingData.groomMother;
+      document.getElementById("bride-full-name").textContent = weddingData.brideFull;
+      document.getElementById("bride-father").textContent = weddingData.brideFather;
+      document.getElementById("bride-mother").textContent = weddingData.brideMother;
+
+      // Footer monogram
+      document.getElementById("footer-monogram").textContent = weddingData.monogram;
+
+      // Renderizar Padrinos
+      const padrinosContainer = document.getElementById("padrinos-container");
+      padrinosContainer.innerHTML = weddingData.padrinos.map((p) => `
+        <div class="rounded-3xl bg-cream/90 border border-gold/30 p-5 shadow-sm hover:border-gold transition">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-goldDark font-semibold mb-2">${escapeHtml(p.role)}</p>
+          <p class="font-serif text-lg text-charcoal font-medium leading-snug">${escapeHtml(p.names)}</p>
+        </div>
+      `).join("");
+
+      // Renderizar Itinerario
+      const itineraryContainer = document.getElementById("itinerary-container");
+      itineraryContainer.innerHTML = weddingData.itinerary.map((item) => `
+        <div class="rounded-3xl bg-cream border border-gold/35 p-6 shadow-sm relative overflow-hidden">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-olive text-gold flex-shrink-0 flex items-center justify-center shadow-sm">
+              ${getItineraryIcon(item.icon)}
+            </div>
+            <div class="flex-1">
+              <span class="inline-block text-[11px] uppercase tracking-widest text-burgundy font-semibold">${escapeHtml(item.dayBadge)}</span>
+              <h3 class="font-display text-xl font-bold text-charcoal mt-0.5">${escapeHtml(item.title)}</h3>
+              <p class="text-xs font-semibold text-goldDark uppercase tracking-wider mt-1">⏰ Hora: ${escapeHtml(item.time)}</p>
+              <p class="font-serif text-lg font-semibold text-charcoal mt-2">${escapeHtml(item.venue)}</p>
+              <p class="text-xs text-charcoal/75 leading-relaxed mt-0.5">${escapeHtml(item.address)}</p>
+
+              <div class="mt-4">
+                <a href="${escapeHtml(item.mapUrl)}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full bg-olive hover:bg-charcoal text-ivory px-4 py-2 text-xs font-semibold uppercase tracking-wider transition shadow-sm">
+                  <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                  </svg>
+                  <span>Cómo llegar</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      // Renderizar Galería
+      const galleryGrid = document.getElementById("gallery-grid");
+      galleryGrid.innerHTML = weddingData.gallery.map((src, idx) => `
+        <div class="group relative rounded-2xl overflow-hidden border border-gold/30 shadow-sm aspect-[4/5] bg-cream">
+          <img src="${src}"
+               onerror="this.src='https://placehold.co/500x625/E8DEC8/2C2A29?text=Foto+${idx + 1}'"
+               alt="Foto de los novios ${idx + 1}"
+               class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
+        </div>
+      `).join("");
+
+      // Renderizar Cartelera Musical
+      renderMusicLineup();
+
+      // Renderizar Servicios
+      const servicesGrid = document.getElementById("services-grid");
+      servicesGrid.innerHTML = weddingData.services.map((srv) => `
+        <div class="flex items-center gap-3.5 rounded-2xl bg-cream/90 border border-gold/30 p-4 shadow-sm">
+          <div class="w-10 h-10 rounded-full bg-gold/15 text-goldDark flex items-center justify-center flex-shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-[10px] uppercase tracking-widest text-olive font-semibold">${escapeHtml(srv.category)}</p>
+            <p class="font-serif text-base font-bold text-charcoal">${escapeHtml(srv.provider)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function getItineraryIcon(type) {
+      if (type === "church") {
+        return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m-2-2h4M7 21V10l5-4 5 4v11M9 21v-5a3 3 0 016 0v5"/></svg>`;
+      }
+      if (type === "gift") {
+        return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>`;
+      }
+      return `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-4-8a4 4 0 008 0V5H8v8z"/></svg>`;
+    }
+
+    function switchMusicTab(day) {
+      currentMusicTab = day;
+      const tabSab = document.getElementById("tab-sabado");
+      const tabDom = document.getElementById("tab-domingo");
+
+      if (day === "sabado") {
+        tabSab.className = "px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition cursor-pointer bg-burgundy text-ivory shadow-md";
+        tabDom.className = "px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition cursor-pointer bg-cream text-charcoal border border-gold/40 hover:bg-champagne/40";
+      } else {
+        tabDom.className = "px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition cursor-pointer bg-burgundy text-ivory shadow-md";
+        tabSab.className = "px-6 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold transition cursor-pointer bg-cream text-charcoal border border-gold/40 hover:bg-champagne/40";
+      }
+      renderMusicLineup();
+    }
+
+    function renderMusicLineup() {
+      const list = weddingData.lineup[currentMusicTab] || [];
+      const container = document.getElementById("lineup-list");
+      container.innerHTML = list.map((artist, index) => {
+        const num = String(index + 1).padStart(2, "0");
+        return `
+          <div class="flex items-center gap-4 rounded-2xl bg-cream/90 border border-gold/30 px-4 py-3.5 shadow-sm hover:border-gold transition">
+            <span class="font-display text-xl font-bold text-goldDark w-8 text-center">${num}</span>
+            <div class="h-8 w-[1px] bg-gold/30"></div>
+            <div class="flex-1">
+              <h4 class="font-serif text-lg font-bold text-charcoal leading-tight">${escapeHtml(artist.name)}</h4>
+              <p class="text-[11px] uppercase tracking-wider text-olive font-medium">${escapeHtml(artist.genre)}</p>
+            </div>
+            <span class="text-gold">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 3. CUENTA REGRESIVA EN TIEMPO REAL
+    // =========================================================================
+    function updateCountdown() {
+      const target = new Date(weddingData.countdownTarget).getTime();
+      const now = Date.now();
+      const diff = target - now;
+
+      if (isNaN(target) || diff <= 0) {
+        document.getElementById("cd-days").textContent = "00";
+        document.getElementById("cd-hours").textContent = "00";
+        document.getElementById("cd-minutes").textContent = "00";
+        document.getElementById("cd-seconds").textContent = "00";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cd-days").textContent = String(days).padStart(2, "0");
+      document.getElementById("cd-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, "0");
+    }
+    setInterval(updateCountdown, 1000);
+
+    // =========================================================================
+    // 4. MÚSICA AMBIENTAL ROMÁNTICA GENERADA CON TONE.JS (SIN ARCHIVOS EXTERNOS)
+    // =========================================================================
+    let isMusicPlaying = false;
+    let pianoLoop = null;
+    let synth = null;
+
+    async function startAmbientMusic() {
+      try {
+        await Tone.start();
+        if (!synth) {
+          const reverb = new Tone.Reverb({ decay: 4.5, wet: 0.45 }).toDestination();
+          synth = new Tone.PolySynth(Tone.Synth, {
+            oscillator: { type: "sine" },
+            envelope: { attack: 0.4, decay: 1.2, sustain: 0.4, release: 2.5 }
+          }).connect(reverb);
+          synth.volume.value = -14;
+
+          // Progresión romántica estilo Canon / Balada de boda
+          const chords = [
+            ["C4", "E4", "G4", "B4"],
+            ["G3", "B3", "D4", "G4"],
+            ["A3", "C4", "E4", "A4"],
+            ["E3", "G3", "B3", "E4"],
+            ["F3", "A3", "C4", "F4"],
+            ["C3", "E3", "G3", "C4"],
+            ["F3", "A3", "C4", "F4"],
+            ["G3", "B3", "D4", "G4"]
+          ];
+          let step = 0;
+          pianoLoop = new Tone.Loop((time) => {
+            const chord = chords[step % chords.length];
+            synth.triggerAttackRelease(chord, "2n", time);
+            step++;
+          }, "2n");
+        }
+        Tone.Transport.bpm.value = 66;
+        pianoLoop.start(0);
+        Tone.Transport.start();
+        isMusicPlaying = true;
+        updateMusicUI();
+      } catch (err) {
+        console.warn("Audio no iniciado:", err);
+      }
+    }
+
+    function stopAmbientMusic() {
+      if (typeof Tone !== "undefined") {
+        Tone.Transport.pause();
+      }
+      isMusicPlaying = false;
+      updateMusicUI();
+    }
+
+    function updateMusicUI() {
+      const label = document.getElementById("music-status-text");
+      label.textContent = isMusicPlaying ? "Música: On" : "Música: Off";
+    }
+
+    document.getElementById("music-toggle-btn").addEventListener("click", () => {
+      if (isMusicPlaying) {
+        stopAmbientMusic();
+      } else {
+        startAmbientMusic();
+      }
+    });
+
+    // Apertura del Sello de Lacre
+    document.getElementById("open-seal-btn").addEventListener("click", () => {
+      document.getElementById("envelope-overlay").classList.add("opened");
+      startAmbientMusic();
+      triggerScrollReveal();
+    });
+
+    // =========================================================================
+    // 5. CONFIRMACIÓN POR WHATSAPP (RSVP)
+    // =========================================================================
+    document.getElementById("rsvp-whatsapp-btn").addEventListener("click", () => {
+      const guestName = document.getElementById("guest-name-input").value.trim() || "Un invitado";
+      const status = document.getElementById("guest-attend-select").value;
+      const phone = weddingData.whatsappNumber.replace(/\D/g, "") || "59170000000";
+
+      const message = `¡Hola ${weddingData.groomShort} & ${weddingData.brideShort}! Soy *${guestName}*. Confirmo mi respuesta a su invitación de boda: *${status}*. ¡Muchas felicidades!`;
+      const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // =========================================================================
+    // 6. EDITOR EN VIVO (PERSONALIZACIÓN EN TIEMPO REAL)
+    // =========================================================================
+    const editorModal = document.getElementById("editor-modal");
+
+    document.getElementById("open-editor-btn").addEventListener("click", () => {
+      populateEditorFields();
+      editorModal.classList.remove("hidden");
+    });
+
+    document.getElementById("close-editor-btn").addEventListener("click", () => {
+      editorModal.classList.add("hidden");
+    });
+
+    document.getElementById("save-close-editor-btn").addEventListener("click", () => {
+      saveWeddingData();
+      editorModal.classList.add("hidden");
+      showToast("Invitación actualizada correctamente");
+    });
+
+    function populateEditorFields() {
+      // Campos simples
+      document.querySelectorAll(".editor-input").forEach((input) => {
+        const key = input.getAttribute("data-field");
+        if (key && weddingData[key] !== undefined) {
+          input.value = weddingData[key];
+        }
+      });
+
+      // Padrinos
+      const padrinosEditor = document.getElementById("editor-padrinos-list");
+      padrinosEditor.innerHTML = weddingData.padrinos.map((p, idx) => `
+        <div class="rounded-xl bg-ivory p-2.5 border border-gold/30 space-y-1.5">
+          <input type="text" value="${escapeHtml(p.role)}" oninput="updatePadrino(${idx}, 'role', this.value)"
+            class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs font-semibold text-goldDark" />
+          <input type="text" value="${escapeHtml(p.names)}" oninput="updatePadrino(${idx}, 'names', this.value)"
+            class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs text-charcoal" />
+        </div>
+      `).join("");
+
+      // Itinerario
+      const itinEditor = document.getElementById("editor-itinerary-list");
+      itinEditor.innerHTML = weddingData.itinerary.map((item, idx) => `
+        <div class="rounded-xl bg-ivory p-3 border border-gold/30 space-y-2">
+          <p class="text-[11px] font-bold uppercase text-olive">Evento #${idx + 1}</p>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" value="${escapeHtml(item.dayBadge)}" placeholder="Día" oninput="updateItinerary(${idx}, 'dayBadge', this.value)"
+              class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs" />
+            <input type="text" value="${escapeHtml(item.time)}" placeholder="Hora" oninput="updateItinerary(${idx}, 'time', this.value)"
+              class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs" />
+          </div>
+          <input type="text" value="${escapeHtml(item.title)}" placeholder="Título (Ej. Ceremonia)" oninput="updateItinerary(${idx}, 'title', this.value)"
+            class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs font-semibold" />
+          <input type="text" value="${escapeHtml(item.venue)}" placeholder="Lugar / Salón" oninput="updateItinerary(${idx}, 'venue', this.value)"
+            class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs" />
+          <input type="text" value="${escapeHtml(item.address)}" placeholder="Dirección exacta" oninput="updateItinerary(${idx}, 'address', this.value)"
+            class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs" />
+          <input type="text" value="${escapeHtml(item.mapUrl)}" placeholder="Enlace Google Maps" oninput="updateItinerary(${idx}, 'mapUrl', this.value)"
+            class="w-full rounded-lg border border-gold/30 px-2.5 py-1 text-xs text-blue-700" />
+        </div>
+      `).join("");
+
+      // Cartelera Musical Editor
+      renderEditorArtists("sabado");
+      renderEditorArtists("domingo");
+
+      // Servicios Editor
+      const srvEditor = document.getElementById("editor-services-list");
+      srvEditor.innerHTML = weddingData.services.map((srv, idx) => `
+        <div class="grid grid-cols-2 gap-2">
+          <input type="text" value="${escapeHtml(srv.category)}" oninput="updateService(${idx}, 'category', this.value)"
+            class="w-full rounded-lg border border-gold/30 bg-ivory px-2.5 py-1.5 text-xs font-semibold" />
+          <input type="text" value="${escapeHtml(srv.provider)}" oninput="updateService(${idx}, 'provider', this.value)"
+            class="w-full rounded-lg border border-gold/30 bg-ivory px-2.5 py-1.5 text-xs" />
+        </div>
+      `).join("");
+    }
+
+    function renderEditorArtists(day) {
+      const container = document.getElementById(`editor-${day}-list`);
+      const list = weddingData.lineup[day] || [];
+      container.innerHTML = list.map((art, idx) => `
+        <div class="flex items-center gap-1.5">
+          <input type="text" value="${escapeHtml(art.name)}" placeholder="Agrupación" oninput="updateArtist('${day}', ${idx}, 'name', this.value)"
+            class="flex-1 rounded-lg border border-gold/30 bg-ivory px-2.5 py-1 text-xs font-semibold" />
+          <input type="text" value="${escapeHtml(art.genre)}" placeholder="Género" oninput="updateArtist('${day}', ${idx}, 'genre', this.value)"
+            class="w-32 rounded-lg border border-gold/30 bg-ivory px-2.5 py-1 text-xs" />
+          <button onclick="removeArtist('${day}', ${idx})" class="text-burgundy px-1.5 py-1 text-xs font-bold cursor-pointer" title="Eliminar">✕</button>
+        </div>
+      `).join("");
+    }
+
+    // Listeners para inputs simples
+    document.querySelectorAll(".editor-input").forEach((input) => {
+      input.addEventListener("input", (e) => {
+        const key = e.target.getAttribute("data-field");
+        weddingData[key] = e.target.value;
+        saveWeddingData();
+        renderInvitation();
+        updateCountdown();
+      });
+    });
+
+    window.updatePadrino = (idx, field, val) => {
+      weddingData.padrinos[idx][field] = val;
+      saveWeddingData();
+      renderInvitation();
+    };
+
+    window.updateItinerary = (idx, field, val) => {
+      weddingData.itinerary[idx][field] = val;
+      saveWeddingData();
+      renderInvitation();
+    };
+
+    window.updateArtist = (day, idx, field, val) => {
+      weddingData.lineup[day][idx][field] = val;
+      saveWeddingData();
+      renderInvitation();
+    };
+
+    window.addArtist = (day) => {
+      weddingData.lineup[day].push({ name: "Nuevo Artista Invitado", genre: "Show en Vivo" });
+      saveWeddingData();
+      renderEditorArtists(day);
+      renderInvitation();
+    };
+
+    window.removeArtist = (day, idx) => {
+      weddingData.lineup[day].splice(idx, 1);
+      saveWeddingData();
+      renderEditorArtists(day);
+      renderInvitation();
+    };
+
+    window.updateService = (idx, field, val) => {
+      weddingData.services[idx][field] = val;
+      saveWeddingData();
+      renderInvitation();
+    };
+
+    // Subida de fotos desde dispositivo
+    document.getElementById("upload-cover-photo").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        weddingData.coverImage = ev.target.result;
+        saveWeddingData();
+        renderInvitation();
+        showToast("Foto de portada actualizada");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("upload-gallery-photos").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files);
+      if (!files.length) return;
+      const newImages = [];
+      let loaded = 0;
+      files.forEach((file) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          newImages.push(ev.target.result);
+          loaded++;
+          if (loaded === files.length) {
+            weddingData.gallery = newImages;
+            saveWeddingData();
+            renderInvitation();
+            showToast(`${newImages.length} fotos cargadas a la galería`);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // Exportar / Importar / Restablecer Configuración
+    document.getElementById("export-config-btn").addEventListener("click", () => {
+      const exportable = { ...weddingData };
+      // Omitimos imágenes base64 gigantes si las hubiera para mantener el texto ligero
+      if (exportable.coverImage.startsWith("data:")) exportable.coverImage = DEFAULT_WEDDING_DATA.coverImage;
+      exportable.gallery = exportable.gallery.map((g, i) => g.startsWith("data:") ? DEFAULT_WEDDING_DATA.gallery[i % 4] : g);
+
+      const jsonStr = JSON.stringify(exportable);
+      const tempInput = document.createElement("textarea");
+      tempInput.value = jsonStr;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast("Configuración copiada al portapapeles");
+    });
+
+    document.getElementById("import-config-btn").addEventListener("click", () => {
+      document.getElementById("import-box").classList.remove("hidden");
+    });
+
+    document.getElementById("cancel-import-btn").addEventListener("click", () => {
+      document.getElementById("import-box").classList.add("hidden");
+    });
+
+    document.getElementById("apply-import-btn").addEventListener("click", () => {
+      try {
+        const parsed = JSON.parse(document.getElementById("import-textarea").value.trim());
+        weddingData = { ...DEFAULT_WEDDING_DATA, ...parsed };
+        saveWeddingData();
+        renderInvitation();
+        populateEditorFields();
+        updateCountdown();
+        document.getElementById("import-box").classList.add("hidden");
+        showToast("Configuración aplicada con éxito");
+      } catch (e) {
+        showToast("Código inválido. Verifica el texto pegado.");
+      }
+    });
+
+    document.getElementById("reset-config-btn").addEventListener("click", () => {
+      weddingData = JSON.parse(JSON.stringify(DEFAULT_WEDDING_DATA));
+      localStorage.removeItem(STORAGE_KEY);
+      renderInvitation();
+      populateEditorFields();
+      updateCountdown();
+      showToast("Datos restablecidos a la plantilla original");
+    });
+
+    // =========================================================================
+    // 7. ANIMACIONES AL HACER SCROLL (INTERSECTION OBSERVER)
+    // =========================================================================
+    function triggerScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal-section").forEach((sec) => observer.observe(sec));
+    }
+
+    // Inicialización al cargar la página
+    window.addEventListener("DOMContentLoaded", () => {
+      renderInvitation();
+      updateCountdown();
+      triggerScrollReveal();
+    });
+  </script>
+</body>
+</html>
